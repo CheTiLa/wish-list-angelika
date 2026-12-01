@@ -575,6 +575,144 @@ footer::after {
   }
 }
 
+/* ===== FINAL MONOCHROME REFINEMENT ===== */
+
+/* Полностью убираем готовые символы */
+.hero-ornament,
+.hero-bottom-ornament,
+footer::before {
+  display: none !important;
+}
+
+/* Вместо символа в центре — тонкая геометрическая деталь */
+.hero-divider {
+  font-size: 0 !important;
+  gap: 18px;
+}
+
+.hero-divider::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid #aaa9ad;
+  transform: rotate(45deg);
+  display: block;
+}
+
+.hero-divider span {
+  background: #77747b;
+}
+
+/* Убираем декоративные символы из секций и карточек */
+main > section > h2::after,
+.panel::after,
+.card::before,
+.card-content::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Единая холодная палитра */
+h1, h2, h3,
+.hero h1,
+.hero-logo,
+.hero .subtitle,
+main > section h2,
+.card h3 {
+  color: #e4e1e3 !important;
+}
+
+main > section:nth-of-type(3),
+main > section:nth-of-type(4) {
+  color: #29272b;
+}
+
+main > section:nth-of-type(3) h2,
+main > section:nth-of-type(4) h2,
+main > section:nth-of-type(3) h3,
+main > section:nth-of-type(4) h3,
+main > section:nth-of-type(3) .card h3,
+main > section:nth-of-type(4) .card h3 {
+  color: #29272b !important;
+}
+
+/* Светлые карточки */
+main > section:nth-of-type(4) .card {
+  background: #f7f5f2;
+  border-color: #d3cfd0;
+}
+
+main > section:nth-of-type(4) .card h3 {
+  color: #29272b !important;
+}
+
+/* Тёмные карточки исполненных желаний */
+#fulfilledWishes .card h3 {
+  color: #e4e1e3 !important;
+}
+
+/* Убираем все розовые и золотистые акценты */
+.price,
+.card a,
+#totalCount,
+#fulfilledCount {
+  color: #77717b !important;
+}
+
+.fulfilled-badge {
+  background: #302d32 !important;
+  color: #d8d5d9 !important;
+  border: 1px solid #77717b;
+}
+
+.card.fulfilled {
+  border-color: #77717b !important;
+}
+
+button,
+button:hover,
+button.secondary,
+button.danger {
+  background: #29272c !important;
+  color: #e4e1e3 !important;
+  border: 1px solid #77717b !important;
+  box-shadow: none !important;
+}
+
+input,
+textarea {
+  border-color: #77717b !important;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #b6b2ba !important;
+  box-shadow: 0 0 0 2px #aaa9ad22 !important;
+}
+
+a {
+  color: #77747b !important;
+  text-decoration-color: #aaa9ad !important;
+}
+
+#message {
+  color: #aaa9ad !important;
+}
+
+footer {
+  color: #aaa9ad !important;
+}
+
+footer::after {
+  color: #77747b !important;
+}
+
+/* Выделение текста */
+::selection {
+  background: #55515a;
+  color: #ffffff;
+}
+
 </style>
 </head>
 <body>

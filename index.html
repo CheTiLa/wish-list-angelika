@@ -7,821 +7,602 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wish list Angelika ♡</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff8fb;color:#51434a;font-family:Arial,sans-serif}
-header{text-align:center;padding:55px 20px 35px;background:linear-gradient(135deg,#fff0f5,#f9dce8)}
-h1{font-family:Georgia,serif;font-size:38px;color:#bd7896;margin:0 0 12px}
-.subtitle{color:#987486}
-main{max-width:1050px;margin:30px auto;padding:0 18px}
-.panel{background:white;border:1px solid #f1dce6;border-radius:18px;padding:22px;margin-bottom:24px;box-shadow:0 5px 20px #dca9bf20}
-input,textarea,button{font:inherit}
-input,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #e8ccd9;border-radius:10px;background:#fffafd}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:22px;padding:11px 20px;background:#d99ab5;color:white;cursor:pointer;font-weight:bold}
-button:hover{background:#c77e9f}
-button.secondary{background:#f4e5ec;color:#86576e}
-button.danger{background:#a75d75}
-button:disabled{opacity:.6;cursor:wait}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
-.card{background:white;border:1px solid #f0dce5;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #dca9bf20}
-.card img{width:100%;height:210px;object-fit:cover;background:#faedf2}
-  .card.fulfilled {
-  border: 2px solid #e7c68b;
-  background: #fffdf7;
-}
-.fulfilled-badge {
-  text-align: center;
-  padding: 12px;
-  background: #fff0c9;
-  color: #986b28;
-  font-weight: bold;
-}
-.card-content{padding:17px}
-.card h3{margin:0 0 9px;color:#a86685;font-family:Georgia,serif;font-size:22px}
-.price{font-weight:bold;color:#bd7896;margin:10px 0}
-.card a{color:#b56e8d}
-.muted{color:#9b8991;font-size:14px}
-.hidden{display:none!important}
-#message{margin:12px 0;color:#a45f7d;overflow-wrap:anywhere}
-footer{text-align:center;padding:35px;color:#a88c9a}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-@media(max-width:550px){h1{font-size:30px}.panel{padding:16px}}
-
-/* ===== POWDER PINK & PEARLS ===== */
-
-body {
-  background: #fffaf9;
-  color: #6d535c;
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-header {
-  position: relative;
-  overflow: hidden;
-  padding: 75px 20px 65px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 15% 20%, #ffffff 0%, transparent 35%),
-    linear-gradient(135deg, #fff8f6, #f8e3e9, #fdf3ef);
-  border-bottom: 1px solid #f0dce1;
-}
-
-header::before {
-  content: "୨୧";
-  display: block;
-  color: #c98fa2;
-  font-size: 35px;
-  margin-bottom: 12px;
-}
-
-header::after {
-  content: "♡  ·  ✧  ·  ♡";
-  display: block;
-  color: #c69a9d;
-  font-size: 19px;
-  margin-top: 18px;
-  letter-spacing: 8px;
-}
-
-header h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(32px, 6vw, 52px);
-  font-weight: normal;
-  letter-spacing: 1px;
-  color: #b87990;
-  text-shadow: 1px 2px 8px #ffffff;
-}
-
-.subtitle {
-  color: #987985;
-  font-size: 15px;
-  letter-spacing: 1px;
-}
-
-main {
-  max-width: 1120px;
-  padding-top: 35px;
-  padding-bottom: 35px;
-}
-
-h2 {
-  color: #b87990;
-  font-family: Georgia, serif;
-  font-weight: normal;
-}
-
-.panel {
-  background: rgba(255,255,255,.88);
-  border: 1px solid #f1dfe4;
-  border-radius: 23px;
-  box-shadow: 0 8px 28px #d6a9b51c;
-  padding: 25px;
-}
-
-.card {
-  position: relative;
-  background: #fffefd;
-  border: 1px solid #f0e0e3;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 7px 22px #d9b5bf20;
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 13px 28px #d9aabf35;
-}
-
-.card img {
-  height: 235px;
-  object-fit: cover;
-}
-
-.card-content {
-  padding: 20px;
-}
-
-.card h3 {
-  color: #b87990;
-  font-family: Georgia, serif;
-  font-size: 23px;
-  font-weight: normal;
-}
-
-.price {
-  color: #b87990;
-  font-size: 17px;
-}
-
-button {
-  background: linear-gradient(135deg, #e9b9c9, #d99caf);
-  color: white;
-  border-radius: 30px;
-  padding: 12px 22px;
-  box-shadow: 0 4px 12px #d7a2b32b;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-button:hover {
-  background: linear-gradient(135deg, #dfa9bd, #cf8fa6);
-  transform: translateY(-2px);
-}
-
-button.secondary {
-  background: #f8edf0;
-  color: #a66e83;
-  box-shadow: none;
-}
-
-button.danger {
-  background: #b9788b;
-  color: white;
-}
-
-input, textarea {
-  border: 1px solid #ecd8df;
-  border-radius: 13px;
-  background: #fffdfd;
-  color: #6d535c;
-  padding: 13px;
-}
-
-input:focus, textarea:focus {
-  outline: none;
-  border-color: #d99caf;
-  box-shadow: 0 0 0 3px #f8e5eb;
-}
-
-.fulfilled-badge {
-  background: linear-gradient(135deg, #fff2d9, #fff8ec);
-  color: #a77b48;
-  letter-spacing: 1px;
-  padding: 15px;
-}
-
-.card.fulfilled {
-  border: 1px solid #e8d2ac;
-  background: #fffdf8;
-}
-
-#totalCount, #fulfilledCount {
-  font-family: Georgia, serif;
-  font-weight: normal !important;
-}
-
-footer {
-  background: #fbf0f2;
-  border-top: 1px solid #f0dce1;
-  color: #b18493;
-  letter-spacing: 1px;
-}
-
-a {
-  color: #b87990;
-  text-decoration-color: #e9c8d2;
-  text-underline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card, button {
-    transition: none;
-  }
-}
-
-/* ===== PEARL & HEART DECOR ===== */
-
-main > section > h2 {
-  position: relative;
-  padding-bottom: 13px;
-}
-
-main > section > h2::after {
-  content: "♡  ·  ୨୧  ·  ♡";
-  display: block;
-  color: #d5a2b1;
-  font-size: 15px;
-  letter-spacing: 5px;
-  margin-top: 9px;
-}
-
-.panel {
-  position: relative;
-}
-
-.panel::after {
-  content: "✧";
-  position: absolute;
-  right: 19px;
-  top: 12px;
-  color: #d8b6bd;
-  font-size: 17px;
-  pointer-events: none;
-}
-
-.card-content::after {
-  content: "♡";
-  display: block;
-  text-align: right;
-  color: #dfb7c2;
-  font-size: 19px;
-  margin-top: 10px;
-}
-
-.fulfilled-badge {
-  font-family: Georgia, serif;
-  font-size: 14px;
-}
-
-button {
-  position: relative;
-  overflow: hidden;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-header .subtitle {
-  letter-spacing: 1.2px;
-}
-
-footer::before {
-  content: "୨୧  ♡  ୨୧";
-  display: block;
-  font-size: 20px;
-  margin-bottom: 10px;
-  color: #c58da0;
-}
-
-.floating-hearts {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  height: 34px;
-  color: #d49bad;
-}
-
-.floating-hearts span {
-  display: inline-block;
-  animation: heartFloat 2.8s ease-in-out infinite;
-}
-
-.floating-hearts span:nth-child(2) {
-  animation-delay: .4s;
-}
-
-.floating-hearts span:nth-child(3) {
-  animation-delay: .8s;
-}
-
-.floating-hearts span:nth-child(4) {
-  animation-delay: 1.2s;
-}
-
-.floating-hearts span:nth-child(5) {
-  animation-delay: 1.6s;
-}
-
-@keyframes heartFloat {
-  0%, 100% {
-    transform: translateY(3px);
-    opacity: .65;
-  }
-  50% {
-    transform: translateY(-8px);
-    opacity: 1;
-  }
-}
-
-/* ===== DREAMY HERO COVER ===== */
-
-header.hero {
-  position: relative;
-  min-height: 350px;
-  padding: 55px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 50%, #fffefe 0%, transparent 55%),
-    linear-gradient(135deg, #f9e0e7, #fff8f5, #f4dce5);
-  border-bottom: 1px solid #edcbd5;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-.hero-logo {
-  color: #b87990;
-  font-size: 27px;
-  font-style: italic;
-  margin-bottom: 20px;
-}
-
-.hero h1 {
-  color: #bd788e;
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 6vw, 58px);
-  font-weight: normal;
-  line-height: 1.2;
-  text-shadow: 0 2px 12px white;
-}
-
-.hero-divider {
-  color: #c78da0;
-  font-size: 25px;
-  margin: 18px 0;
-}
-
-.hero .subtitle {
-  color: #98717e;
-  font-size: 17px;
-}
-
-.hero-decor {
-  position: absolute;
-  pointer-events: none;
-}
-
-.hero-bow {
-  left: 4%;
-  top: 35px;
-  font-size: clamp(65px, 12vw, 145px);
-  transform: rotate(-12deg);
-  opacity: .9;
-}
-
-.hero-pearls {
-  right: 4%;
-  top: 35px;
-  color: #c99aaa;
-  font-size: 22px;
-  letter-spacing: 5px;
-}
-
-.hero-flowers {
-  right: 5%;
-  bottom: 25px;
-  font-size: 34px;
-  opacity: .8;
-}
-
-@media (max-width: 600px) {
-  header.hero {
-    min-height: 300px;
-    padding: 45px 15px;
-  }
-
-  .hero-bow {
-    left: 2%;
-    top: 8px;
-    font-size: 55px;
-  }
-
-  .hero-pearls {
-    right: 3%;
-    top: 12px;
-    font-size: 14px;
-  }
-
-  .hero-flowers {
-    right: 3%;
-    bottom: 8px;
-    font-size: 23px;
-  }
-}
-
-/* ===== GIFT STYLE WISH CARDS ===== */
-
-.card {
-  border: 1px solid #efd4dc;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #fffefd, #fff6f7);
-  box-shadow: 0 8px 25px rgba(190, 133, 151, .13);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(190, 133, 151, .22);
-}
-
-.card img {
-  border-radius: 17px;
-  margin: 9px;
-  width: calc(100% - 18px);
-}
-
-.card-content {
-  padding: 18px;
-}
-
-.card h3 {
-  color: #b87990;
-  line-height: 1.35;
-}
-
-.card-content button {
-  margin-top: 7px;
-}
-
-.card.fulfilled {
-  border-color: #e8d2ac;
-  background: linear-gradient(145deg, #fffefa, #fff8eb);
-}
-
-.card::before {
-  content: "✧";
-  position: absolute;
-  top: 12px;
-  right: 17px;
-  color: #d5a5b4;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* ===== FULFILLED DREAMS ===== */
-
-#fulfilledWishes {
-  gap: 22px;
-}
-
-#fulfilledWishes .card {
-  border: 1px solid #ead7b9;
-  background: linear-gradient(145deg, #fffefa, #fff8ee);
-  box-shadow: 0 8px 25px rgba(183, 145, 91, .12);
-}
-
-#fulfilledWishes .card h3 {
-  color: #ad8957;
-}
-
-#fulfilledWishes .card-content::after {
-  content: "♡ Мечта сбылась ♡";
-  display: block;
-  text-align: center;
-  color: #b89566;
-  font-size: 14px;
-  margin-top: 12px;
-}
-
-/* ===== PEARL FOOTER ===== */
-
-footer {
-  position: relative;
-  padding: 35px 15px;
-  text-align: center;
-  background: linear-gradient(135deg, #f9e8ed, #fff8f5);
-  border-top: 1px solid #efd7df;
-}
-
-footer::before {
-  content: "♡  ·  ◦  ·  ୨୧  ·  ◦  ·  ♡";
-  display: block;
-  color: #c58da0;
-  font-size: 22px;
-  letter-spacing: 5px;
-  margin-bottom: 15px;
-}
-
-footer::after {
-  content: "✧ Сделано с любовью ✧";
-  display: block;
-  color: #c18da0;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-/* ===== SOFT PAGE DETAILS ===== */
-
-::selection {
-  background: #f4d6e0;
-  color: #87596a;
+</style>
+/* =====================================
+   WISH LIST ANGELIKA
+   GOTHIC EDITORIAL — DARK LUXURY
+===================================== */
+
+:root {
+  --black: #101013;
+  --black-soft: #19191e;
+  --graphite: #29282e;
+  --wine: #512832;
+  --ivory: #e9e6e1;
+  --paper: #f0eeea;
+  --silver: #aaa9ad;
+  --text-dark: #28262a;
+  --text-light: #dedbe0;
+  --muted: #89868d;
+  --line-dark: #49464d;
+  --line-light: #d3cfd0;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* ===== ELEGANT PEARL HERO ===== */
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text-light);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+input, textarea, button {
+  font: inherit;
+}
+
+/* ===== EDITORIAL COVER ===== */
 
 header.hero {
-  width: 100%;
-  min-height: 440px;
-  box-sizing: border-box;
+  min-height: 480px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 65px 20px;
+  padding: 75px 22px;
   text-align: center;
+  color: var(--ivory);
   background:
-    radial-gradient(ellipse at center, #fffefd 0%, #fff8f7 48%, transparent 78%),
-    linear-gradient(135deg, #f8e5e9, #fff9f5, #f5e1e7);
-  border-bottom: 1px solid #ead0d7;
+    radial-gradient(ellipse at 50% 45%, #29232b 0%, transparent 48%),
+    linear-gradient(145deg, #111114, #19171c 55%, #101013);
+  border-bottom: 1px solid var(--line-dark);
 }
 
-/* Центральный блок */
+header.hero::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(190,185,194,.13);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+header.hero::after {
+  content: "✦";
+  position: absolute;
+  top: 45px;
+  right: 12%;
+  color: var(--silver);
+  font-size: 19px;
+  opacity: .6;
+}
 
 .hero-inner {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* Объёмный бант из CSS */
-
-.bow-decoration {
-  position: relative;
-  width: 125px;
-  height: 78px;
-  margin: 0 auto 25px;
-}
-
-.bow-loop {
-  position: absolute;
-  top: 9px;
-  width: 53px;
-  height: 42px;
-  background: linear-gradient(145deg, #f5cbd5, #d99eaf);
-  border: 1px solid #d9a8b5;
-  box-shadow: inset 0 3px 8px #fff8;
-}
-
-.bow-loop-left {
-  left: 7px;
-  border-radius: 80% 20% 65% 35%;
-  transform: rotate(18deg);
-}
-
-.bow-loop-right {
-  right: 7px;
-  border-radius: 20% 80% 35% 65%;
-  transform: rotate(-18deg);
-}
-
-.bow-knot {
-  position: absolute;
-  z-index: 3;
-  left: 51px;
-  top: 22px;
-  width: 23px;
-  height: 23px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #f8dce3, #c9879c);
-  box-shadow: 0 2px 7px #bd82934a;
-}
-
-.bow-tail {
-  position: absolute;
-  top: 40px;
-  width: 23px;
-  height: 35px;
-  background: linear-gradient(90deg, #d99eaf, #f5d3dc);
-  clip-path: polygon(0 0, 100% 0, 80% 100%, 50% 78%, 15% 100%);
-}
-
-.bow-tail-left {
-  left: 34px;
-  transform: rotate(12deg);
-}
-
-.bow-tail-right {
-  right: 34px;
-  transform: rotate(-12deg);
-}
-
-/* Заголовок */
-
-.hero-logo {
   width: 100%;
-  color: #b87990;
-  font-family: Georgia, serif;
-  font-size: clamp(25px, 4vw, 35px);
-  font-style: italic;
-  letter-spacing: 1px;
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.hero h1 {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  color: #b87990;
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 5.5vw, 54px);
-  line-height: 1.25;
-  font-weight: normal;
-  text-align: center;
-  letter-spacing: .3px;
-}
-
-.hero-ornament,
-.hero-bottom-ornament {
-  color: #c998a7;
-  font-size: 19px;
-  letter-spacing: 8px;
+  max-width: 850px;
+  margin: 0 auto;
   text-align: center;
 }
 
 .hero-ornament {
-  margin-bottom: 16px;
+  color: var(--silver);
+  font-size: 12px;
+  letter-spacing: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-logo {
+  color: var(--ivory);
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.5vw, 23px);
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--ivory);
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(43px, 7vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -2px;
 }
 
 .hero-divider {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 17px;
-  margin: 23px auto 15px;
-  color: #c28b9e;
-  font-size: 22px;
+  align-items: center;
+  gap: 18px;
+  margin: 30px auto 20px;
+  color: var(--silver);
+  font-size: 17px;
 }
 
 .hero-divider span {
-  display: block;
   width: 65px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #d7aab7);
-}
-
-.hero-divider span:last-child {
-  transform: rotate(180deg);
+  background: var(--silver);
+  opacity: .55;
 }
 
 .hero .subtitle {
-  width: 100%;
-  color: #987985;
+  color: #aaa5ad;
   font-family: Georgia, serif;
-  font-size: 16px;
-  text-align: center;
-  letter-spacing: 1px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .hero-bottom-ornament {
-  margin-top: 25px;
+  margin-top: 40px;
+  color: #8d8991;
+  font-size: 12px;
+  letter-spacing: 9px;
 }
 
-/* Жемчужные нити по краям */
+/* ===== MAIN LAYOUT ===== */
 
-.pearl-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 35px;
-  opacity: .75;
-  background-image: radial-gradient(
-    circle,
-    #fff 0 3px,
-    #e7cbd2 3.5px,
-    transparent 5px
-  );
-  background-size: 18px 23px;
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 25px;
 }
 
-.pearl-left {
-  left: 18px;
+main > section {
+  margin-bottom: 38px;
 }
 
-.pearl-right {
-  right: 18px;
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.2;
 }
 
-/* Адаптация для телефонов */
+.panel {
+  border-radius: 0;
+  padding: 27px;
+  margin-bottom: 28px;
+  box-shadow: none;
+}
 
-@media (max-width: 600px) {
+/* Login and editor */
+
+main > section.panel:nth-of-type(1),
+main > section.panel:nth-of-type(2) {
+  background: var(--black-soft);
+  border: 1px solid var(--line-dark);
+  color: var(--text-light);
+}
+
+main > section.panel:nth-of-type(1) h2,
+main > section.panel:nth-of-type(2) h2 {
+  color: var(--ivory);
+}
+
+/* Statistics */
+
+main > section.panel:nth-of-type(3) {
+  background: var(--paper);
+  color: var(--text-dark);
+  border: 0;
+  padding: 35px;
+}
+
+main > section.panel:nth-of-type(3) h2 {
+  color: var(--text-dark);
+}
+
+#totalCount,
+#fulfilledCount {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: var(--wine);
+}
+
+/* ===== WISHES SECTION ===== */
+
+main > section:nth-of-type(4) {
+  background: var(--paper);
+  color: var(--text-dark);
+  padding: 38px;
+  margin-left: -25px;
+  margin-right: -25px;
+}
+
+main > section:nth-of-type(4) h2 {
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--line-light);
+  padding-bottom: 18px;
+}
+
+main > section:nth-of-type(4) h2::after {
+  content: "✧";
+  display: inline-block;
+  margin-left: 14px;
+  color: var(--wine);
+  font-size: 17px;
+}
+
+/* ===== FULFILLED SECTION ===== */
+
+main > section:nth-of-type(5) {
+  background: var(--black-soft);
+  color: var(--text-light);
+  padding: 38px;
+  margin-left: -25px;
+  margin-right: -25px;
+  border-top: 1px solid var(--line-dark);
+}
+
+main > section:nth-of-type(5) h2 {
+  color: var(--ivory);
+}
+
+main > section:nth-of-type(5) .muted {
+  color: #aaa5ad;
+}
+
+/* ===== WISH CARDS ===== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  border: 1px solid var(--line-light);
+  background: #faf9f6;
+  color: var(--text-dark);
+  box-shadow: 0 5px 18px rgba(0,0,0,.07);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,.13);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  background: #dedbd8;
+  border-radius: 0;
+  margin: 0;
+}
+
+.card-content {
+  padding: 19px;
+}
+
+.card h3 {
+  color: #29262b;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.price {
+  color: var(--wine);
+  font-size: 16px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.card a {
+  color: var(--wine);
+  text-underline-offset: 4px;
+}
+
+.card-content::after {
+  content: none;
+}
+
+/* Cards in fulfilled section */
+
+#fulfilledWishes .card {
+  background: #1d1b20;
+  color: var(--text-light);
+  border-color: #49444c;
+}
+
+#fulfilledWishes .card h3 {
+  color: var(--ivory);
+}
+
+#fulfilledWishes .price,
+#fulfilledWishes .card a {
+  color: #c0a3ab;
+}
+
+.card.fulfilled {
+  border: 1px solid #82727a;
+  background: #211d22;
+}
+
+.fulfilled-badge {
+  padding: 12px;
+  text-align: center;
+  background: #38252d;
+  color: #d7c4c9;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* ===== FORMS ===== */
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  margin: 7px 0 14px;
+  border: 1px solid #5b565f;
+  border-radius: 0;
+  background: #211f24;
+  color: #f0eeea;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #aaa1ad;
+  box-shadow: 0 0 0 2px rgba(170,161,173,.12);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+  border: 1px solid #77717b;
+  border-radius: 0;
+  padding: 12px 21px;
+  background: #29252d;
+  color: #eee9ec;
+  cursor: pointer;
+  font-weight: normal;
+  letter-spacing: .5px;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+button:hover {
+  background: #45303a;
+  border-color: #b6a6ad;
+}
+
+button.secondary {
+  background: transparent;
+  color: inherit;
+  border-color: #89828a;
+}
+
+button.danger {
+  background: #512832;
+  border-color: #70404b;
+  color: white;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+/* ===== DETAILS ===== */
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#message {
+  margin: 12px 0;
+  color: #bcaab5;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none !important;
+}
+
+a {
+  text-decoration-color: #91828a;
+  text-underline-offset: 4px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+  position: relative;
+  padding: 35px 20px;
+  text-align: center;
+  background: #101013;
+  border-top: 1px solid var(--line-dark);
+  color: #99949d;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+}
+
+footer::before {
+  content: "✧  ☾  ✧";
+  display: block;
+  color: #aaa3ad;
+  font-size: 18px;
+  letter-spacing: 8px;
+  margin-bottom: 15px;
+}
+
+footer::after {
+  content: "A PRIVATE COLLECTION OF DREAMS";
+  display: block;
+  color: #77727b;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 700px) {
   header.hero {
     min-height: 390px;
-    padding: 45px 35px;
+    padding: 65px 20px;
   }
 
-  .hero-inner {
-    max-width: 100%;
-  }
-
-  .bow-decoration {
-    transform: scale(.85);
-    margin-bottom: 15px;
-  }
-
-  .hero h1 {
-    font-size: clamp(29px, 8vw, 38px);
+  header.hero::before {
+    width: 270px;
+    height: 270px;
   }
 
   .hero-logo {
-    font-size: 25px;
+    letter-spacing: 4px;
+    font-size: 17px;
   }
 
-  .pearl-left {
-    left: 5px;
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    letter-spacing: -1px;
   }
 
-  .pearl-right {
-    right: 5px;
+  .hero .subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
   }
 
-  .pearl-line {
-    width: 16px;
-    background-size: 13px 19px;
+  main {
+    padding: 28px 16px;
   }
 
-  .hero-divider span {
-    width: 38px;
+  .panel {
+    padding: 20px;
+  }
+
+  main > section:nth-of-type(4),
+  main > section:nth-of-type(5) {
+    padding: 25px 17px;
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card img {
+    height: 175px;
+  }
+
+  .card-content {
+    padding: 13px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .actions {
+    gap: 7px;
+  }
+
+  button {
+    padding: 10px 14px;
+    font-size: 13px;
   }
 }
 
-  
+@media (max-width: 380px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
 </style>
 </head>
 <body>
 
+
 <header class="hero">
-  <div class="pearl-line pearl-left"></div>
-  <div class="pearl-line pearl-right"></div>
-
   <div class="hero-inner">
-    <div class="bow-decoration">
-      <span class="bow-loop bow-loop-left"></span>
-      <span class="bow-loop bow-loop-right"></span>
-      <span class="bow-knot"></span>
-      <span class="bow-tail bow-tail-left"></span>
-      <span class="bow-tail bow-tail-right"></span>
-    </div>
 
-    <div class="hero-ornament">♡  ·  ✧  ·  ♡</div>
+    <div class="hero-ornament">✧ &nbsp; ☾ &nbsp; ✧</div>
 
-    <div class="hero-logo">Wish list Angelika</div>
+    <div class="hero-logo">A PRIVATE COLLECTION</div>
 
-    <h1>Маленькие мечты —<br>большие чудеса</h1>
+    <h1>WISH LIST<br>ANGELIKA</h1>
 
     <div class="hero-divider">
-      <span></span> ୨୧ <span></span>
+      <span></span> ✦ <span></span>
     </div>
 
     <div class="subtitle">
-      Пусть все желания сбудутся
+      Маленькие мечты — большие чудеса
     </div>
 
     <div class="hero-bottom-ornament">
-      ✧　♡　✧
+      THE ART OF WISHING
     </div>
+
   </div>
 </header>
+
 
 <main>
   <section class="panel">
